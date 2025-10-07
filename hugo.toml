@@ -36,13 +36,8 @@ ignoreFiles = [
 
   # Mount your Obsidian posts folder
   [[module.mounts]]
-    source = "C:/Users/Cooper/Documents/Obsidian Notes/Posts"
-    target = "content/posts"
-
-  # Optional: mount an attachments folder if you keep images centrally
-  [[module.mounts]]
-    source = "C:/Users/Cooper/Documents/Obsidian Notes/Attachments"
-    target = "static/attachments"
+  source = "C:/Users/Cooper/Documents/Obsidian Notes/Posts"
+  target = "content/posts"
 
 # -----------------------------
 # Menus
