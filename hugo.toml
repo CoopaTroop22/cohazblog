@@ -1,0 +1,194 @@
+# =====================================================
+# Cohaz Blog — Hugo + FixIt (Hugo v0.151+)
+# =====================================================
+
+# -----------------------------
+# Hugo core
+# -----------------------------
+baseURL = "/"
+title = "Cohaz Blog"
+languageCode = "en-au"
+defaultContentLanguage = "en"
+timeZone = "Australia/Brisbane"
+enableGitInfo = true
+
+# Ignore Obsidian/system junk — must be top-level
+ignoreFiles = [
+  '^\\.obsidian/.*',
+  '^\\.trash/.*',
+  '.*\\.DS_Store$',
+  '.*\\.excalidraw$',
+  '.*Thumbs\\.db$'
+]
+
+[pagination]
+  pagerSize = 10
+
+[permalinks]
+  posts = "/:year/:month/:slug/"
+
+# -----------------------------
+# Modules (theme + Obsidian mounts)
+# -----------------------------
+[module]
+  [[module.imports]]
+    path = "github.com/hugo-fixit/FixIt"
+
+  # Mount your Obsidian posts folder
+  [[module.mounts]]
+    source = "C:/Users/Cooper/Documents/Obsidian Notes/Posts"
+    target = "content/posts"
+
+  # Optional: mount an attachments folder if you keep images centrally
+  [[module.mounts]]
+    source = "C:/Users/Cooper/Documents/Obsidian Notes/Attachments"
+    target = "static/attachments"
+
+# -----------------------------
+# Menus
+# -----------------------------
+[menu]
+  [[menu.main]]
+    identifier = "home"
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 3
+
+# -----------------------------
+# Markup / code highlight
+# -----------------------------
+[markup]
+  [markup.highlight]
+    codeFences = true
+    lineNos = true
+    lineNumbersInTable = true
+    noClasses = false
+
+# -----------------------------
+# Taxonomies
+# -----------------------------
+[taxonomies]
+  category   = "categories"
+  tag        = "tags"
+  collection = "collections"
+
+# -----------------------------
+# Outputs
+# -----------------------------
+[outputs]
+  home     = ["HTML", "RSS", "JSON"]
+  section  = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term     = ["HTML"]
+
+# -----------------------------
+# FixIt Theme Params
+# -----------------------------
+[params]
+  version = "0.3.x"
+  description = "Gaming, tech, collectables, and DIY projects."
+  keywords = ["gaming","tech","collectables","diy","hugo","blog"]
+
+  defaultTheme = "auto"
+  dateFormat = "2006-01-02"
+  indexWithSubtitle = true
+  capitalizeTitles = false
+  withSiteTitle = true
+  titleDelimiter = " · "
+
+  [params.header]
+    desktopMode = "sticky"
+    mobileMode  = "auto"
+    showTitle   = true
+
+  [params.navigation]
+    animate = true
+    alignment = "left"
+
+  [params.footer]
+    enable = true
+    since = 2025
+    hugo = true
+    author = "Cohaz"
+    copyright = "CC BY-NC-SA 4.0"
+
+  [params.home]
+    postsPerPage = 10
+    rss = 10
+    [params.home.profile]
+      enable = true
+      avatarURL = "/images/avatar.jpg"
+      title = "G’day, I’m Cohaz"
+      subtitle = "Gaming • Tech • Collectables • DIY"
+      typeit = false
+      social = true
+
+  [params.page]
+    hiddenFromHomePage = false
+    hiddenFromSearch   = false
+    showReadingTime    = true
+    showWordCount      = true
+    showBreadcrumb     = true
+    showAuthor         = true
+    showUpdated        = true
+    lightgallery       = true
+    rssFullText        = false
+    [params.page.toc]
+      enable  = true
+      auto    = true
+      ordered = false
+
+  [params.backToTop]
+    enable = true
+  [params.readingProgress]
+    enable = true
+    start = "left"
+  [params.pace]
+    enable = true
+
+  [params.search]
+    enable = false
+
+  [params.social]
+    github    = "https://github.com/youruser"
+    x         = ""
+    instagram = ""
+    youtube   = ""
+
+  [params.analytics]
+    enable = false
+    google = ""
+
+  [params.enablePWA]
+    enable = false
+
+# -----------------------------
+# Privacy / services
+# -----------------------------
+[privacy]
+  [privacy.youtube]
+    privacyEnhanced = true
+  [privacy.x]
+    enableDNT = true
+
+[services]
+  [services.disqus]
+    shortname = ""
+
+# -----------------------------
+# Sitemap
+# -----------------------------
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
